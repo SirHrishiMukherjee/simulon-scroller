@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulon Scroller</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron&family=Anton&family=Rubik+Mono+One&family=Press+Start+2P&family=Bebas+Neue&family=Staatliches&family=Chakra+Petch&family=Major+Mono+Display&family=Unica+One&family=Audiowide&family=Cinzel+Decorative&family=VT323&family=Share+Tech+Mono&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: white;
+      font-family: sans-serif;
+      overflow-x: hidden;
+    }
+
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .logo-container img {
+      height: 80px;
+      margin: 0 20px;
+    }
+
+    .scroll-container {
+      width: 100vw;
+      overflow: hidden;
+      position: relative;
+      border-top: 2px solid #444;
+      border-bottom: 2px solid #444;
+      padding: 20px 0;
+    }
+
+    .scroll-content {
+      display: flex;
+      width: max-content;
+      animation: scroll 60s linear infinite;
+    }
+
+    .scroll-item {
+      margin: 0 50px;
+      font-size: 2em;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .scroll-item:hover {
+      text-shadow: 0 0 10px cyan;
+    }
+
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: 1.1em;
+      font-weight: bold;
+      font-family: 'Orbitron', sans-serif;
+      padding: 20px;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .logo-container img {
+        height: 50px;
+        margin: 0 10px;
+      }
+
+      .scroll-item {
+        font-size: 1.2em;
+        margin: 0 20px;
+      }
+
+      footer {
+        font-size: 0.9em;
+        padding: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo-container {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .scroll-container {
+        padding: 10px 0;
+      }
+
+      .scroll-item {
+        font-size: 1em;
+        margin: 0 15px;
+      }
+
+      footer {
+        font-size: 0.8em;
+        text-align: center;
+        padding: 20px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo-container">
+    <img src="static/images/logo1.png" alt="Logo 1">
+    <img src="static/images/logo2.png" alt="Logo 2">
+  </div>
+
+  <div class="scroll-container">
+    <div class="scroll-content" id="scroller">
+      <!-- JS populates this -->
+    </div>
+  </div>
+
+  <footer>
+    Sponsored by Hrishi Mukherjee Horizons Incorporated
+  </footer>
+
+  <script>
+    const titles = [
+      { text: 'Alien', font: 'Anton' },
+      { text: 'Gravity', font: 'Rubik Mono One' },
+      { text: 'Light', font: 'Orbitron' },
+      { text: 'Contradiction', font: 'Press Start 2P', url: 'https://simulon-v1.onrender.com' },
+      { text: 'Think', font: 'Bebas Neue', url: 'https://simulon-ui.onrender.com' },
+      { text: 'Flock', font: 'Staatliches' },
+      { text: 'Lang', font: 'Chakra Petch' },
+      { text: 'Carto', font: 'Major Mono Display' },
+      { text: 'Star', font: 'Unica One' },
+      { text: 'Tumbler', font: 'Audiowide', url: 'https://simulon-tumbling.onrender.com' },
+      { text: 'Currency', font: 'Cinzel Decorative' },
+      { text: 'DSN', font: 'VT323' }
+    ];
+
+    const scroller = document.getElementById('scroller');
+
+    function createItem(titleObj) {
+      const item = document.createElement('div');
+      item.className = 'scroll-item';
+      item.textContent = titleObj.text;
+      item.style.fontFamily = `'${titleObj.font}', sans-serif`;
+      item.onclick = () => {
+        const url = titleObj.url || `https://simulon-${titleObj.text.toLowerCase()}.onrender.com`;
+        window.open(url, '_blank');
+      };
+      return item;
+    }
+
+    // Duplicate list for infinite effect
+    const fullList = titles.concat(titles);
+    fullList.forEach(title => scroller.appendChild(createItem(title)));
+  </script>
+
+</body>
+</html>
